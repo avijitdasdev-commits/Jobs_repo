@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Banglor Jobs Information</title>
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/?size=160&id=X5pOSTT8dZ7z&format=png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'css/job.css' %}">
+    <style>
+        .jumbotron {
+            background: yellow;
+            color:red;
+            text-align: center; /* Optional: to center text */
+        }
+    </style>
+</head>
+<body>
+    <div class="jumbotron">
+    <h1>Hydrabad Jobs Information</h1>
+     </div>
+    {% if jobs_list %}
+        <table border="8">
+            <thead>
+                <th>DATE</th>
+                <th>COMPANY</th>
+                <th>TITLE</th>
+                <th>ELIGIBILITY</th>
+                <th>ADDRESS</th>
+                <th>EMAIL</th>
+                <th>PHONENUMBER</th>
+            </thead>
+            {% for j in jobs_list %}
+               <tr>
+                <td>{{j.date}}</td>
+                <td>{{j.company}}</td>
+                <td>{{j.title}}</td>
+                <td>{{j.eligibility}}</td>
+                <td>{{j.address}}</td>
+                <td>{{j.email}}</td>
+                <td>{{j.phoneno}}</td>
+            </tr>
+            {% endfor %}
+        </table>
+            {% else %}
+            <p>No Jobs In Hydrabad... </p>
+            {% endif %}
+</body>
+</html>
